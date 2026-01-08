@@ -17,7 +17,7 @@ spec:
       terminationGracePeriodSeconds: 10
       containers:
       - name: postgres
-        image: postgres:15
+        image: postgres:15-alpine
         ports:
         - containerPort: 5432
           name: postgres
@@ -31,18 +31,16 @@ spec:
           value: "postgres"
         - name: POSTGRES_PASSWORD
           value: "postgres"
-        
+        - name: PGDATA
+          value: "/var/lib/postgresql/data/pgdata"
+             
   volumeClaimTemplates:
-
-  
   - metadata:
       name: postgres-storage
     spec:
-      accessModes: [ "ReadWriteOnce" ]
+      accessModes: ["ReadWriteOnce"]
       resources:
         requests:
           storage: 1Gi
 
-
-          
 
