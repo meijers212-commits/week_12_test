@@ -5,22 +5,22 @@ metadata:
 spec:
   selector:
     matchLabels:
-      app: postgrest 
+      app: postgres
   serviceName: postgres-svc
   replicas: 3 
   minReadySeconds: 10 
   template:
     metadata:
       labels:
-        app: postgrest # has to match .spec.selector.matchLabels
+        app: postgres # has to match .spec.selector.matchLabels
     spec:
       terminationGracePeriodSeconds: 10
       containers:
-      - name: postgrest
+      - name: postgres
         image: postgres:15
         ports:
         - containerPort: 5432
-          name: postgrest
+          name: postgres
         volumeMounts:
         - name: postgres-storage
           mountPath: /var/lib/postgresql/data
@@ -28,7 +28,7 @@ spec:
         - name: POSTGRES_DB
           value: "coordinates_db"
         - name: POSTGRES_USER
-          value: " postgres"
+          value: "postgres"
         - name: POSTGRES_PASSWORD
           value: "postgres"
         
