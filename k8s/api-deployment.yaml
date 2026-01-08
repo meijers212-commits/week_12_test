@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coordinates-api
+  labels:
+    app: coordinates-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: user-api
+  
+  template:
+    metadata:
+      labels:
+        app: user-api
+        tier: application
+    spec:
+      containers:
+      - name: api
+        image: elazarmeijers/coordinates_api:v1
+        ports:
+        - containerPort: 8000
+          name: http
+
+        env:
+        - name: POSTGRES_HOST
+          value: postgres-svc
+        - name: POSTGRES_PORT
+          value: "5432"
+        - name: POSTGRES_DB
+          value: coordinates_db
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: postgres
+        
+
+
