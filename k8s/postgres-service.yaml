@@ -11,7 +11,7 @@ spec:
   clusterIP: None
   selector:
     app: postgres
-  type: clusterI
+  type: ClusterIP
   ports:
   - port: 5432
     targetPort: 5432

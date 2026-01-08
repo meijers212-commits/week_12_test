@@ -12,7 +12,7 @@ spec:
   template:
     metadata:
       labels:
-        app: postgres # has to match .spec.selector.matchLabels
+        app: postgres 
     spec:
       terminationGracePeriodSeconds: 10
       containers:

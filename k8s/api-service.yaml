@@ -5,10 +5,10 @@ metadata:
   labels:
     app: coordinates-api-svc
 spec:
-  type: NodePort
   selector:
     app: user-api
+  type: NodePort
   ports:
   - port: 8000
     targetPort: 8000
-    NodePort: 30080
+    nodePort: 30080
