@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  selector:
+    matchLabels:
+      app: postgrest 
+  serviceName: postgres-svc
+  replicas: 3 
+  minReadySeconds: 10 
+  template:
+    metadata:
+      labels:
+        app: postgrest # has to match .spec.selector.matchLabels
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: postgrest
+        image: postgres:15
+        ports:
+        - containerPort: 5432
+          name: postgrest
+        volumeMounts:
+        - name: postgres-storage
+          mountPath: /var/lib/postgresql/data
+        env:
+        - name: POSTGRES_DB
+          value: "coordinates_db"
+        - name: POSTGRES_USER
+          value: " postgres"
+        - name: POSTGRES_PASSWORD
+          value: "postgres"
+        
+  volumeClaimTemplates:
+
+  
+  - metadata:
+      name: postgres-storage
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 1Gi
+
+
+          
+
